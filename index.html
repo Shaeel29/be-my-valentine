@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease, width 0.4s ease;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #ff4d88;
+    }
+
+    .gifs {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .gifs img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .yes {
+      background: #ff4d88;
+      color: white;
+    }
+
+    .no {
+      background: #eee;
+      color: #333;
+    }
+
+    .final {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1 id="title">Julianna, will you be my Valentine? 💘</h1>
+
+    <div class="gifs">
+      <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="cat" />
+      <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="dog" />
+      <img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" alt="cat" />
+      <img src="https://media.giphy.com/media/l1J9urAfGd3grKV6E/giphy.gif" alt="dog" />
+    </div>
+
+    <p id="message">I promise snacks, cuddles, and unconditional love 🥹</p>
+
+    <div class="buttons" id="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" id="noBtn" onmouseover="runAway()" onclick="sayNo()">No 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    let noCount = 0;
+    const card = document.getElementById('card');
+    const buttons = document.getElementById('buttons');
+    const title = document.getElementById('title');
+    const message = document.getElementById('message');
+    const noBtn = document.getElementById('noBtn');
+
+    function runAway() {
+      if (noCount >= 3) return;
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function sayNo() {
+      noCount++;
+
+      if (noCount <= 2) {
+        card.style.transform = `scale(${1 - noCount * 0.15})`;
+      }
+
+      if (noCount === 3) {
+        title.textContent = 'Okay okay… only one choice left 😌💘';
+        message.textContent = 'You know you want to say yes.';
+        buttons.innerHTML = '<button class="yes" onclick="sayYes()">Yes 💖</button>';
+      }
+    }
+  </script>
+</body>
+</html>
